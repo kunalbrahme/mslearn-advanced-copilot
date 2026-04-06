@@ -11,6 +11,80 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting Started
+
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python package installer)
+
+### Installation
+
+1. **Clone or open the repository:**
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create a virtual environment (optional but recommended):**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+1. **Start the FastAPI server:**
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The server will start on `http://localhost:8000`
+
+2. **Access the API documentation:**
+   - Open your browser and navigate to `http://localhost:8000/docs`
+   - You'll see the interactive Swagger UI with all available endpoints
+
+### Running Tests
+
+1. **Install pytest (if not already installed):**
+   ```bash
+   pip install pytest
+   ```
+
+2. **Run all tests:**
+   ```bash
+   pytest
+   ```
+
+3. **Run tests with verbose output:**
+   ```bash
+   pytest -v
+   ```
+
+### Available API Endpoints
+
+- `GET /` - Redirects to API documentation
+- `GET /countries` - Returns list of all available countries/regions
+- `GET /countries/{country}/cities` - Returns list of cities in a country/region
+- `GET /countries/{country}/{city}/{month}` - Returns historical temperature data for a specific city and month
+
+### Example API Usage
+
+```bash
+# Get all countries
+curl http://localhost:8000/countries
+
+# Get cities in England
+curl http://localhost:8000/countries/England/cities
+
+# Get temperature data for London in January
+curl http://localhost:8000/countries/England/London/January
+```
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
